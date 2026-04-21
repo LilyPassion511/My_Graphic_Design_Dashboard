@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Graphic Design Dashboard</title>
+<style>
+    body { font-family: Arial, sans-serif; background-color: #121212; color: #ffffff; margin: 0; padding: 20px; }
+    h1 { text-align: center; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab { padding: 10px 15px; background: #2a2a2a; cursor: pointer; border-radius: 8px; }
+    .tab.active { background: #4CAF50; }
+    .section { display: none; }
+    .section.active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 15px; background-color: #1e1e1e; }
+    th, td { border: 1px solid #333; padding: 10px; text-align: left; }
+    th { background-color: #2a2a2a; cursor: pointer; }
+    tr:nth-child(even) { background-color: #181818; }
+    input.search { margin-bottom: 10px; padding: 8px; width: 100%; border-radius: 5px; border: none; }
+    button { padding: 6px 10px; background-color: #4CAF50; color: white; border: none; cursor: pointer; border-radius: 5px; margin-right: 5px; margin-bottom: 10px; }
+    .action-btn { background:#444; padding:4px 8px; border-radius:5px; cursor:pointer; }
+</style>
+</head>
+<body>
+
+<h1>🎨 Graphic Design Dashboard</h1>
+
+<div class="tabs">
+    <div class="tab active" onclick="showSection('work', this)">Work</div>
+    <div class="tab" onclick="showSection('tools', this)">Tools</div>
+    <div class="tab" onclick="showSection('ai', this)">AI Tools</div>
+</div>
+
+<!-- WORK -->
+<div id="work" class="section active">
+<h2>Work History</h2>
+<input class="search" placeholder="Search..." onkeyup="filterTable(this, 'workTable')">
+
+<table id="workTable">
+<thead>
+<tr>
+<th>⋮</th>
+<th onclick="sortTable('workTable',1)">Company</th>
+<th onclick="sortTable('workTable',2)">Role</th>
+<th onclick="sortTable('workTable',3)">Duration</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="action-btn" onclick="deleteRow(this)">⋮</span></td>
+<td contenteditable="true">PMC Baltic</td>
+<td contenteditable="true">Graphic Designer</td>
+<td contenteditable="true">2026 - Present</td>
+<td contenteditable="true">Social media, banners, branding</td>
+</tr>
+<tr>
+<td><span class="action-btn" onclick="deleteRow(this)">⋮</span></td>
+<td contenteditable="true">Freelance Clients</td>
+<td contenteditable="true">Designer</td>
+<td contenteditable="true">2020 - Present</td>
+<td contenteditable="true">Logos, ads, content creation</td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="addRow('workTable')">Add Row</button>
+<button onclick="addColumn('workTable')">Add Column</button>
+</div>
+
+<!-- TOOLS -->
+<div id="tools" class="section">
+<h2>Design Tools</h2>
+<input class="search" placeholder="Search..." onkeyup="filterTable(this, 'toolsTable')">
+
+<table id="toolsTable">
+<thead>
+<tr>
+<th>⋮</th>
+<th onclick="sortTable('toolsTable',1)">Tool</th>
+<th onclick="sortTable('toolsTable',2)">Skill</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="action-btn" onclick="deleteRow(this)">⋮</span></td>
+<td contenteditable="true">Canva</td>
+<td contenteditable="true">Advanced</td>
+<td contenteditable="true">Main workflow tool</td>
+</tr>
+<tr>
+<td><span class="action-btn" onclick="deleteRow(this)">⋮</span></td>
+<td contenteditable="true">Photoshop</td>
+<td contenteditable="true">Beginner</td>
+<td contenteditable="true">Learning basics</td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="addRow('toolsTable')">Add Row</button>
+<button onclick="addColumn('toolsTable')">Add Column</button>
+</div>
+
+<!-- AI -->
+<div id="ai" class="section">
+<h2>AI Tools</h2>
+<input class="search" placeholder="Search..." onkeyup="filterTable(this, 'aiTable')">
+
+<table id="aiTable">
+<thead>
+<tr>
+<th>⋮</th>
+<th onclick="sortTable('aiTable',1)">Tool</th>
+<th onclick="sortTable('aiTable',2)">Purpose</th>
+<th>Experience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="action-btn" onclick="deleteRow(this)">⋮</span></td>
+<td contenteditable="true">ChatGPT</td>
+<td contenteditable="true">Ideas, writing</td>
+<td contenteditable="true">Daily use</td>
+</tr>
+<tr>
+<td><span class="action-btn" onclick="deleteRow(this)">⋮</span></td>
+<td contenteditable="true">Midjourney</td>
+<td contenteditable="true">Image generation</td>
+<td contenteditable="true">Intermediate</td>
+</tr>
+</tbody>
+</table>
+
+<button onclick="addRow('aiTable')">Add Row</button>
+<button onclick="addColumn('aiTable')">Add Column</button>
+</div>
+
+<script>
+function showSection(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    saveData();
+}
+
+function addRow(tableId) {
+    let table = document.getElementById(tableId).getElementsByTagName('tbody')[0];
+    let newRow = table.rows[0].cloneNode(true);
+    [...newRow.cells].forEach(cell => {
+        if (cell.querySelector) {
+            let btn = cell.querySelector('.action-btn');
+            if (btn) return;
+        }
+        cell.innerHTML = "";
+    });
+    table.appendChild(newRow);
+    saveData();
+}
+
+function addColumn(tableId) {
+    let table = document.getElementById(tableId);
+    let headerRow = table.querySelector('thead tr');
+    let bodyRows = table.querySelectorAll('tbody tr');
+
+    let th = document.createElement('th');
+    th.contentEditable = true;
+    th.innerText = "New Column";
+
+    let del = document.createElement('span');
+    del.innerText = " ⋮";
+    del.style.cursor = "pointer";
+    del.onclick = function() { deleteColumn(this); };
+    th.appendChild(del);
+
+    headerRow.appendChild(th);
+
+    bodyRows.forEach(row => {
+        let td = document.createElement('td');
+        td.contentEditable = true;
+        td.innerText = "";
+        row.appendChild(td);
+    });
+
+    saveData();
+}
+
+function deleteRow(el) {
+    let row = el.closest('tr');
+    row.remove();
+    saveData();
+}
+
+function deleteColumn(el) {
+    let th = el.closest('th');
+    let index = th.cellIndex;
+    let table = th.closest('table');
+
+    th.remove();
+    table.querySelectorAll('tr').forEach(row => {
+        if (row.cells[index]) row.deleteCell(index);
+    });
+
+    saveData();
+}
+
+function filterTable(input, tableId) {
+    let filter = input.value.toLowerCase();
+    let rows = document.getElementById(tableId).rows;
+    for (let i = 1; i < rows.length; i++) {
+        let text = rows[i].innerText.toLowerCase();
+        rows[i].style.display = text.includes(filter) ? '' : 'none';
+    }
+}
+
+function sortTable(tableId, col) {
+    let table = document.getElementById(tableId);
+    let rows = Array.from(table.rows).slice(1);
+    rows.sort((a, b) => (a.cells[col] ? a.cells[col].innerText : '').localeCompare(b.cells[col] ? b.cells[col].innerText : ''));
+    rows.forEach(row => table.appendChild(row));
+    saveData();
+}
+
+function saveData() {
+    localStorage.setItem('dashboard', document.body.innerHTML);
+}
+
+function attachAutoSave() {
+    document.addEventListener('input', debounce(saveData, 500));
+}
+
+function debounce(func, delay) {
+    let timer;
+    return function() {
+        clearTimeout(timer);
+        timer = setTimeout(func, delay);
+    }
+}
+
+window.onload = function() {
+    const saved = localStorage.getItem('dashboard');
+    if (saved) {
+        document.body.innerHTML = saved;
+    }
+    attachAutoSave();
+};
+
+window.onbeforeunload = function() {
+    saveData();
+};
+</script>
+
+</body>
+</html>
